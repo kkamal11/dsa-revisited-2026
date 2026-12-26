@@ -17,3 +17,14 @@ class Solution:
             d[b] = d.get(b, 0) + 1
 
         return sorted([key for key in d if d[key] % 2 == 1])
+
+    def toggleLightBulbs(self, bulbs: list[int]) -> list[int]:
+        active = set()
+
+        for b in bulbs:
+            if b in active:
+                active.remove(b)
+            else:
+                active.add(b)
+
+        return sorted(active)
