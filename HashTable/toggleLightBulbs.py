@@ -28,3 +28,12 @@ class Solution:
                 active.add(b)
 
         return sorted(active)
+
+    def toggleLightBulbs(self, bulbs: list[int]) -> list[int]:
+        d = {}
+
+        for b in bulbs:
+            d[b] = d.get(b, 0) ^ 1
+
+        # Cannote eliminate the sorting cost because the output must be sorted
+        return sorted(k for k, v in d.items() if v)
