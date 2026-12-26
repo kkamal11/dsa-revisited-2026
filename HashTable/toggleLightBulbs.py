@@ -9,3 +9,11 @@ class Solution:
                 d[b] = 0
 
         return sorted([key for key in d if d[key] == 1])
+
+    def toggleLightBulbs2(self, bulbs: list[int]) -> list[int]:
+        d = {}
+
+        for b in bulbs:
+            d[b] = d.get(b, 0) + 1
+
+        return sorted([key for key in d if d[key] % 2 == 1])
